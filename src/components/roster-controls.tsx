@@ -94,7 +94,7 @@ export function RosterControls({
             disabled={eliminatedCount === 0}
             onClick={onResetRequest}
           >
-            Reset roster
+            {activeFilter === "kameo" ? "Reset bans" : "Reset roster"}
           </button>
         </div>
       )}

@@ -163,7 +163,7 @@ function App() {
             />
 
             {isKameos ? (
-              <KameoRosters fighters={kameos} bans={kameoBans.bans} onToggle={kameoBans.toggle} />
+              <KameoRosters fighters={kameos} bans={kameoBans.bans} isOverlay={pageSettings.isOverlay} onToggle={kameoBans.toggle} />
             ) : (
               <section
                 className="roster-grid mt-3 flex-1 sm:mt-4"

@@ -375,8 +375,91 @@ button {
 .kameo-rosters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
+  align-items: start;
   gap: clamp(1rem, 2.4vw, 3rem);
+}
+
+.kameo-rosters__column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(0.55rem, 1vw, 0.9rem);
+}
+
+.kameo-rosters__name {
+  display: flex;
+  justify-content: center;
+}
+
+.kameo-rosters__name input {
+  width: min(100%, 20rem);
+  height: clamp(40px, 4.2vh, 52px);
+  padding: 4px 16px;
+  color: #fff6e9;
+  background: linear-gradient(90deg, #211d16ee, #151311e8);
+  border: 1px solid #a481466b;
+  border-left: 3px solid #e0ae58;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 1.7vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.kameo-rosters__name input::placeholder {
+  color: #8c8170;
+  opacity: 1;
+}
+
+.kameo-rosters__name input:focus-visible {
+  outline: 2px solid #e0ae58;
+  outline-offset: 3px;
+  background: #e0ae580a;
+}
+
+.kameo-rosters--overlay .kameo-rosters__name input {
+  pointer-events: none;
+}
+
+.kameo-rosters__bans {
+  min-height: 2.6rem;
+  text-align: center;
+}
+
+.kameo-rosters__bans > span {
+  display: block;
+  color: rgb(235 179 81 / 78%);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.kameo-rosters__bans ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.85rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kameo-rosters__bans li {
+  color: #f3efe7;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.3vw, 1.25rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kameo-rosters__bans p {
+  margin: 0.25rem 0 0;
+  color: rgb(255 255 255 / 28%);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
 }
 
 .kameo-rosters__side {
@@ -413,6 +496,11 @@ button {
   .kameo-rosters .fighter-card__name {
     padding-inline: 0.25rem;
     font-size: clamp(0.4rem, 1.8vw, 0.65rem);
+  }
+
+  .kameo-rosters__name input {
+    height: 38px;
+    font-size: 20px;
   }
 }
 
@@ -1580,7 +1668,7 @@ button {
 }
 
 .reset-button:disabled {
-  opacity: 0.32;
+  color: #8f8880;
   cursor: default;
 }
 
@@ -2074,6 +2162,16 @@ button {
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+.roster-header__nav-row.app-page-nav {
+  height: auto;
+  min-height: 3.85rem;
+  align-items: center;
+}
+
+.roster-header__nav-row .reset-button {
+  flex-shrink: 0;
 }
 
 .app-page-nav,
