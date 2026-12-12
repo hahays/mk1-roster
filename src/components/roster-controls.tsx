@@ -64,7 +64,7 @@ export function RosterControls({
     </header>
 
       {!isOverlay && (
-        <div className="app-page-nav roster-header__nav-row col-span-full flex flex-wrap items-center justify-between gap-3">
+        <div className="app-page-nav roster-header__nav-row col-span-full flex flex-wrap items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <ModeSwitch activeMode="roster" onChange={(mode) => {
               if (mode === "draft") onShowDraft();
