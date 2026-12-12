@@ -1,4 +1,4 @@
-export type AppMode = "roster" | "draft" | "bracket" | "rating" | "king" | "teams" | "versus";
+export type AppMode = "roster" | "draft" | "bracket" | "rating" | "king" | "tierlist" | "versus";
 
 type ModeSwitchProps = {
   activeMode: AppMode;
@@ -11,7 +11,7 @@ const modes: Array<{ label: string; value: AppMode }> = [
   { label: "Bracket", value: "bracket" },
   { label: "Rating", value: "rating" },
   { label: "King of the Hill", value: "king" },
-  { label: "Teams", value: "teams" },
+  { label: "Tier List", value: "tierlist" },
   { label: "Versus", value: "versus" },
 ];
 

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { TeamsBoard } from "./components/teams-board";
+import { TierListBoard } from "./components/tier-list-board";
 import rosterData from "./data/roster.json";
 import { DraftBoard } from "./components/draft-board";
 import { BracketBoard } from "./components/bracket-board";
@@ -29,11 +29,17 @@ function readPageSettings() {
       ? requestedFilter
       : "fighter";
 
+  const requestedMode = params.get("mode") ?? "";
+  const mode: AppMode =
+    requestedMode === "teams" || requestedMode === "tierlist"
+      ? "tierlist"
+      : ["draft", "bracket", "rating", "king", "versus"].includes(requestedMode)
+        ? requestedMode as AppMode
+        : "roster";
+
   return {
     filter,
-    mode: ["draft", "bracket", "rating", "king", "teams", "versus"].includes(params.get("mode") ?? "")
-      ? params.get("mode") as AppMode
-      : "roster" as const,
+    mode,
     isOverlay: params.get("overlay") === "1",
     isTransparent: params.get("background") === "transparent",
   };
@@ -104,14 +110,14 @@ function App() {
           <Suspense fallback={<p role="status">Loading Versus…</p>}>
             <VersusBoard fighters={roster.filter((fighter) => fighter.group === "fighter")} isOverlay={pageSettings.isOverlay} onChangeMode={changeMode} />
           </Suspense>
-        ) : mode === "teams" ? (
-          <TeamsBoard isOverlay={pageSettings.isOverlay} onChangeMode={changeMode} />
+        ) : mode === "tierlist" ? (
+          <TierListBoard isOverlay={pageSettings.isOverlay} onChangeMode={changeMode} />
         ) : mode === "king" ? (
           <KingOfHillBoard fighters={roster.filter((fighter) => fighter.group === "fighter")} isOverlay={pageSettings.isOverlay} onChangeMode={changeMode} />
         ) : mode === "draft" ? (
           <DraftBoard
             onShowVersus={() => changeMode("versus")}
-            onShowTeams={() => changeMode("teams")}
+            onShowTierList={() => changeMode("tierlist")}
             onShowKing={() => changeMode("king")}
             fighters={roster.filter((fighter) => fighter.group === "fighter")}
             isOverlay={pageSettings.isOverlay}
@@ -123,7 +129,7 @@ function App() {
         ) : mode === "bracket" ? (
           <BracketBoard
             onShowVersus={() => changeMode("versus")}
-            onShowTeams={() => changeMode("teams")}
+            onShowTierList={() => changeMode("tierlist")}
             onShowKing={() => changeMode("king")}
             isOverlay={pageSettings.isOverlay}
             onRecordRating={rating.recordResults}
@@ -134,7 +140,7 @@ function App() {
         ) : mode === "rating" ? (
           <RatingBoard
             onShowVersus={() => changeMode("versus")}
-            onShowTeams={() => changeMode("teams")}
+            onShowTierList={() => changeMode("tierlist")}
             onShowKing={() => changeMode("king")}
             entries={rating.entries}
             isOverlay={pageSettings.isOverlay}
@@ -149,7 +155,7 @@ function App() {
           <>
             <RosterControls
               onShowVersus={() => changeMode("versus")}
-              onShowTeams={() => changeMode("teams")}
+              onShowTierList={() => changeMode("tierlist")}
               onShowKing={() => changeMode("king")}
               activeFilter={filter}
               eliminatedCount={eliminatedCount}

@@ -14,13 +14,13 @@ type DraftBoardProps = {
   isOverlay: boolean;
   onShowBracket: () => void;
   onShowRating: () => void;
-  onShowTeams: () => void; onShowKing: () => void;
+  onShowTierList: () => void; onShowKing: () => void;
   onShowRoster: () => void;
   onShowVersus: () => void;
   onRecordRating: (results: RatingResult[]) => void;
 };
 
-export function DraftBoard({ fighters, isOverlay, onShowBracket, onShowRating, onShowTeams, onShowKing, onShowRoster, onShowVersus, onRecordRating }: DraftBoardProps) {
+export function DraftBoard({ fighters, isOverlay, onShowBracket, onShowRating, onShowTierList, onShowKing, onShowRoster, onShowVersus, onRecordRating }: DraftBoardProps) {
   const draft = useDraft();
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [isMatchesOpen, setIsMatchesOpen] = useState(false);
@@ -78,7 +78,7 @@ export function DraftBoard({ fighters, isOverlay, onShowBracket, onShowRating, o
               if (mode === "versus") onShowVersus();
               if (mode === "bracket") onShowBracket();
               if (mode === "rating") onShowRating();
-              if (mode === "king") onShowKing(); if (mode === "teams") onShowTeams();
+              if (mode === "king") onShowKing(); if (mode === "tierlist") onShowTierList();
             }} />
             <button type="button" onClick={() => setIsEditorOpen(true)}>Players</button>
             <button

@@ -7,7 +7,7 @@ type RosterControlsProps = {
   isOverlay: boolean;
   onFilterChange: (filter: RosterFilter) => void;
   onResetRequest: () => void;
-  onShowTeams: () => void; onShowKing: () => void;
+  onShowTierList: () => void; onShowKing: () => void;
   onShowBracket: () => void;
   onShowDraft: () => void;
   onShowRating: () => void;
@@ -27,7 +27,7 @@ export function RosterControls({
   isOverlay,
   onFilterChange,
   onResetRequest,
-  onShowTeams, onShowKing,
+  onShowTierList, onShowKing,
   onShowBracket,
   onShowDraft,
   onShowRating,
@@ -71,7 +71,7 @@ export function RosterControls({
               if (mode === "versus") onShowVersus();
               if (mode === "bracket") onShowBracket();
               if (mode === "rating") onShowRating();
-              if (mode === "king") onShowKing(); if (mode === "teams") onShowTeams();
+              if (mode === "king") onShowKing(); if (mode === "tierlist") onShowTierList();
             }} />
             <div className="flex overflow-hidden rounded-sm border border-white/10 bg-black/30" role="group" aria-label="Roster view">
               {filters.map((filter) => (
